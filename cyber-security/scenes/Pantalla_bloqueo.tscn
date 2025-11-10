@@ -1,0 +1,52 @@
+[gd_scene load_steps=5 format=3 uid="uid://c41fvuli4eq5e"]
+
+[ext_resource type="Script" uid="uid://c5sov81fxgylr" path="res://scripts/pantallaBloqueo.gd" id="1_f5wqx"]
+[ext_resource type="Texture2D" uid="uid://c2tagjqvxmro" path="res://assets/UI/FondoBloqueo.jpg" id="2_f4faq"]
+[ext_resource type="Theme" uid="uid://b5lxiaodrs77j" path="res://assets/themes/Boton.tres" id="3_o65ij"]
+
+[sub_resource type="Theme" id="Theme_wsydo"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_f5wqx")
+
+[node name="Panel" type="Sprite2D" parent="."]
+position = Vector2(959.9999, 540)
+scale = Vector2(1.1999998, 1.08)
+texture = ExtResource("2_f4faq")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+custom_minimum_size = Vector2(25, 55)
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -573.0
+offset_right = -1400.0
+offset_bottom = -166.66672
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "Ingresa la contraseña
+"
+
+[node name="PasswordInput" type="LineEdit" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_wsydo")
+theme_override_colors/font_color = Color(0.6810362, 0.5896644, 0.19635722, 1)
+theme_override_colors/font_uneditable_color = Color(0.6466578, 0.9937405, 0.87014866, 0.5019608)
+theme_override_colors/font_outline_color = Color(0.50396997, 0.19588763, 0.45847434, 1)
+theme_override_colors/caret_color = Color(0.8717429, 1, 0.75405, 1)
+placeholder_text = "Escribe aqui"
+
+[node name="EnterButton" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_o65ij")
+text = "Ingresar"
+
+[node name="ErrorLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2

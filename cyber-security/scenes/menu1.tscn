@@ -1,0 +1,49 @@
+[gd_scene load_steps=4 format=3 uid="uid://c0pmvoojyyffo"]
+
+[ext_resource type="Script" uid="uid://c51s6lrarhu6n" path="res://scenes/Menu.gd" id="1_v5nyw"]
+[ext_resource type="Texture2D" uid="uid://ckutni84xqhmt" path="res://assets/UI/menu.jpeg" id="2_v5nyw"]
+[ext_resource type="Theme" uid="uid://b5lxiaodrs77j" path="res://assets/themes/Boton.tres" id="3_3bptp"]
+
+[node name="Node2D" type="Node2D"]
+position = Vector2(40, 5)
+script = ExtResource("1_v5nyw")
+
+[node name="Fondo2" type="Sprite2D" parent="."]
+position = Vector2(920.00006, 535)
+scale = Vector2(1.8749999, 1.8461537)
+texture = ExtResource("2_v5nyw")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 625.0
+offset_top = 157.0
+offset_right = 1281.0
+offset_bottom = 294.0
+theme_override_colors/font_color = Color(1, 0, 0.17254902, 1)
+theme_override_font_sizes/font_size = 100
+text = "Security Hack"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+offset_left = 46.0
+offset_top = 766.0
+offset_right = 380.0
+offset_bottom = 981.0
+theme_override_constants/separation = 20
+
+[node name="Button" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_3bptp")
+theme_override_colors/font_color = Color(0.6175332, 3.792703e-05, 0.4846956, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0.8627451, 1)
+theme_override_font_sizes/font_size = 30
+text = "Jugar"
+
+[node name="Button2" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("3_3bptp")
+theme_override_colors/font_color = Color(0.6156863, 0, 0.4862745, 1)
+theme_override_font_sizes/font_size = 30
+text = "salir"
+
+[connection signal="pressed" from="VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button2" to="." method="_on_button_2_pressed"]

@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3 uid="uid://dfxm3kyqkabvo"]
+
+[ext_resource type="Texture2D" uid="uid://bwk1id2r76l1k" path="res://assets/UI/nivel1/FondoNvl1.jpg" id="1_s5enk"]
+[ext_resource type="Script" uid="uid://4cq3udtto1y6" path="res://scenes/objetos.gd" id="3_gwvgh"]
+[ext_resource type="Texture2D" uid="uid://f5uirrr06be4" path="res://assets/UI/Mapa.jpg" id="4_5hr2l"]
+[ext_resource type="Script" uid="uid://0l1urxwu8qrx" path="res://scenes/cuadro.gd" id="4_gq86h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gq86h"]
+size = Vector2(39, 49)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="fondo" type="Sprite2D" parent="."]
+position = Vector2(566.5, 323.5)
+scale = Vector2(0.7966666, 0.673)
+texture = ExtResource("1_s5enk")
+
+[node name="Objetos" type="Node2D" parent="."]
+script = ExtResource("3_gwvgh")
+
+[node name="cuadro" type="Area2D" parent="Objetos"]
+script = ExtResource("4_gq86h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Objetos/cuadro"]
+position = Vector2(268.5, 129.5)
+shape = SubResource("RectangleShape2D_gq86h")
+
+[node name="Sprite2D" type="Sprite2D" parent="Objetos/cuadro"]
+position = Vector2(268.75, 129)
+scale = Vector2(0.05661763, 0.07205883)
+texture = ExtResource("4_5hr2l")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="UI"]
+offset_right = 40.0
+offset_bottom = 23.0
